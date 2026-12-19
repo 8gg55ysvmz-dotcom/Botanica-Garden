@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183d32">
+<title>Botanica Garden | Growing Together</title>
+<style>
+:root{--green:#183d32;--lime:#d9ed9b;--cream:#f6f3e9;--ink:#24352d;--muted:#718075}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9dfd2}
+.logo{font-family:Georgia,serif;font-size:20px;font-weight:bold;letter-spacing:1px;color:var(--green);text-decoration:none}
+.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:55px 7% 80px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#68806b;font-weight:bold}
+h1{font:clamp(43px,8vw,82px)/.98 Georgia,serif;letter-spacing:-3px;color:var(--green);margin:22px 0}
+h2{font:clamp(30px,5vw,48px) Georgia,serif;color:var(--green);margin:12px 0}
+p{line-height:1.8;color:#59685d;font-size:15px}
+.intro{max-width:650px;font-size:17px}
+.hero{background:var(--green);color:white;border-radius:4px;padding:45px 8%;margin:35px 0;position:relative;overflow:hidden}
+.hero h2{color:var(--lime);max-width:650px}
+.hero p{color:#e1e9dc;max-width:570px}
+.hero:after{content:"✳";position:absolute;right:4%;bottom:-55px;font-size:190px;color:#ffffff12}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:30px 0}
+.card{display:block;text-decoration:none;background:white;padding:25px;border-radius:4px;min-height:190px;border:1px solid #e3e6dc;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#9cae8a}
+.number{font:italic 14px Georgia;color:#8b9a78}
+.card h3{font:26px Georgia;color:var(--green);margin:18px 0 8px}
+.card p{font-size:13px;margin:0}
+.pill{display:inline-block;border:1px solid #b9c8ad;border-radius:30px;padding:8px 13px;font-size:11px;letter-spacing:1px;color:var(--green);margin:5px 5px 5px 0}
+.section{padding:28px 0;border-top:1px solid #d9dfd2;margin-top:35px}
+.back{display:inline-block;color:#56745c;text-decoration:none;font-size:13px;margin-bottom:35px}
+.back:hover{text-decoration:underline}
+.detail-label{font-size:11px;letter-spacing:2px;color:#829078;text-transform:uppercase;margin-top:30px}
+footer{background:var(--green);color:#e5ebdf;padding:30px 7%;font-size:12px;letter-spacing:1px}
+footer a{color:var(--lime)}
+.small{font-size:12px;color:#89958a}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="./">BOTANICA GARDEN</a>
+<span class="tag">HOI AN · VIETNAM</span>
+</header>
+<main id="app"></main>
+<footer>
+BOTANICA GARDEN<br><br>
+NATURE · TRADITION · PEOPLE
+</footer>
+<script>
+const pages={
+composting:{group:"ENVIRONMENT",title:"Turning Waste into Resources",subtitle:"COMPOSTING",text:"Organic waste can become a valuable resource. Composting is one way to return nutrients to the soil and support a more circular relationship with nature.",why:"A cycle that gives something back. Instead of seeing organic waste only as something to throw away, composting invites us to think about how resources can be used again.",question:"What if the end of one process became the beginning of another?"},
+garden:{group:"ENVIRONMENT",title:"From Garden to Table",subtitle:"GARDEN TO TABLE",text:"The relationship between growing food and enjoying a meal can bring us closer to nature and the origins of what we eat.",why:"Understanding where ingredients come from helps us appreciate natural resources, seasonal food and the people involved in bringing it to our table.",question:"A meal can tell the story of the land it comes from."},
+crafts:{group:"TRADITION",title:"Keeping Local Heritage Alive",subtitle:"LOCAL CRAFTS",text:"Traditional crafts carry knowledge, creativity and stories passed between generations. Local artisans play an important role in keeping these skills alive.",why:"Supporting local craftsmanship can help connect visitors with the people and traditions behind the objects they encounter.",question:"Every handmade object has a story."},
+fish:{group:"TRADITION",title:"The Story Behind Fish Sauce",subtitle:"TRADITIONAL FISH SAUCE",text:"Traditional Vietnamese fish sauce reflects local food culture and the knowledge of the people who make it.",why:"Behind a familiar ingredient are producers, skills and relationships. Learning about them helps us see food as more than something on a plate.",question:"Discover the people and knowledge behind a local flavour."},
+connections:{group:"PEOPLE",title:"Growing Through Local Connections",subtitle:"LOCAL CONNECTIONS",text:"A place becomes part of its community through relationships with local people, farmers, artisans and producers.",why:"Local connections can create opportunities to learn from one another, share knowledge and build a stronger relationship with the surrounding community.",question:"A garden grows through more than soil and water. It grows through people."},
+community:{group:"PEOPLE",title:"A Place to Grow Together",subtitle:"COMMUNITY",text:"A welcoming place is shaped by the people who use it and the relationships that develop there.",why:"Community is built through consideration, participation and opportunities for different people to connect.",question:"A shared space can bring different stories together."}
+};
+function card(id,num,title,desc){return `<a class="card" href="?page=${id}"><span class="number">${num}</span><h3>${title}</h3><p>${desc}</p><span class="pill">EXPLORE ↗</span></a>`}
+const app=document.getElementById("app");
+const key=new URLSearchParams(location.search).get("page");
+if(key&&pages[key]){
+const p=pages[key];
+app.innerHTML=`<a class="back" href="./">← BACK TO BOTANICA GARDEN</a><div class="eyebrow">${p.group} / BOTANICA GARDEN</div><h1>${p.title}</h1><span class="pill">${p.subtitle}</span><div class="hero"><div class="eyebrow" style="color:#d9ed9b">A CLOSER LOOK</div><h2>${p.question}</h2><p>${p.text}</p></div><div class="section"><div class="detail-label">WHY DOES IT MATTER?</div><h2>A bigger picture</h2><p>${p.why}</p></div><div class="section"><div class="detail-label">OUR SHARED PURPOSE</div><h2>Nature. Tradition. People.</h2><p>Every action can be part of a bigger story. Explore how nature, local knowledge and human connections can grow together.</p></div><a class="back" href="./">← DISCOVER MORE INITIATIVES</a>`;
+}else{
+app.innerHTML=`<div class="eyebrow">A GARDEN WITH A PURPOSE · HOI AN, VIETNAM</div><h1>Where Nature,<br>Tradition & People<br><span style="color:#91a875">Grow Together.</span></h1><p class="intro">More than a garden. A place to discover the connections between the natural world, local culture and the people who make a community thrive.</p><div class="hero"><div class="eyebrow" style="color:#d9ed9b">OUR PHILOSOPHY</div><h2>Three elements.<br>One shared purpose.</h2><p>Explore the stories and ideas behind Botanica Garden through three connected perspectives.</p></div><div class="eyebrow">01 / ENVIRONMENT</div><h2>Respecting Nature</h2><div class="grid">${card("composting","01","Composting","Turning organic waste into a resource.")}${card("garden","02","Garden to Table","Discovering the journey from growing to eating.")}</div><div class="eyebrow">02 / TRADITION</div><h2>Preserving Heritage</h2><div class="grid">${card("crafts","03","Local Crafts","The people and stories behind handmade traditions.")}${card("fish","04","Traditional Fish Sauce","Discovering local producers and food heritage.")}</div><div class="eyebrow">03 / PEOPLE</div><h2>Connecting Communities</h2><div class="grid">${card("connections","05","Local Connections","Growing relationships with people around us.")}${card("community","06","Community","Creating a place where people grow together.")}</div><div class="section"><div class="eyebrow">ONE SHARED PURPOSE</div><h2>Small connections.<br>A bigger cycle.</h2><p>Nature, tradition and people are not separate. They influence one another, creating the possibility of a more connected and sustainable future.</p></div>`;
+}
+</script>
+</body>
+</html>
