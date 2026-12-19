@@ -3,296 +3,548 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173d32">
-<title>Botanica Garden — Nature, Tradition & People</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botanica Garden | Nature, Tradition & People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{
- --forest:#173d32;
- --deep:#102b24;
- --sage:#a8b99a;
- --lime:#dce9b9;
- --cream:#f5f3e9;
- --sand:#e8e2d2;
- --ink:#26372e;
- --muted:#718075;
- --white:#fffef8;
+:root {
+  --green:#142b1d;
+  --green2:#263e2c;
+  --sage:#a5b17b;
+  --cream:#f5f3eb;
+  --paper:#ebe9df;
+  --ink:#20291f;
+  --muted:#77796d;
+  --line:#deddd2;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);
- font-family:Arial,Helvetica,sans-serif}
-a{color:inherit}
-img{display:block;width:100%;height:100%;object-fit:cover}
-header{
- position:sticky;top:0;z-index:20;background:#f5f3e9ed;
- backdrop-filter:blur(14px);border-bottom:1px solid #dcded2;
- padding:18px 6%;display:flex;justify-content:space-between;
- align-items:center
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
 }
-.logo{text-decoration:none;color:var(--forest);
- font: bold 19px Georgia,serif;letter-spacing:1px}
-.nav{display:flex;gap:20px}
-.nav a{text-decoration:none;font-size:11px;letter-spacing:1px;
- color:var(--muted)}
-.nav a:hover{color:var(--forest)}
-main{overflow:hidden}
-.wrap{max-width:1200px;margin:auto;padding-left:7%;padding-right:7%}
-.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;
- color:#788b72;font-weight:bold}
-.hero{
- min-height:620px;display:flex;align-items:center;position:relative;
- background:linear-gradient(90deg,#102b24ed 0%,#102b2490 48%,#102b2420 100%),
- url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800") center/cover;
- color:white;padding:90px 8%
+a { color:inherit; text-decoration:none; }
+img { display:block; width:100%; object-fit:cover; }
+button { font:inherit; }
+
+header {
+  height:76px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:10;
+  color:white;
+  border-bottom:1px solid #ffffff30;
 }
-.hero-inner{max-width:730px;position:relative;z-index:1}
-.hero .eyebrow{color:var(--lime)}
-h1{font:clamp(52px,9vw,108px)/.95 Georgia,serif;
- letter-spacing:-4px;margin:25px 0;color:white}
-h1 em{color:var(--lime);font-weight:normal}
-.hero p{font-size:16px;line-height:1.9;color:#e4e9df;max-width:520px}
-.btn{
- display:inline-block;text-decoration:none;background:var(--lime);
- color:var(--forest);padding:15px 23px;margin-top:22px;
- font-size:10px;letter-spacing:2px;font-weight:bold;
- transition:.3s
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  letter-spacing:1px;
+  font-weight:600;
 }
-.btn:hover{background:white;transform:translateY(-3px)}
-.intro{padding-top:100px;padding-bottom:90px}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-h2{font:clamp(36px,5vw,60px)/1.08 Georgia,serif;
- color:var(--forest);letter-spacing:-1.5px;margin:15px 0}
-.intro p,.body-copy{font-size:15px;line-height:1.95;color:#667469}
-.intro-image{height:420px;overflow:hidden}
-.intro-image img{transition:transform 1s}
-.intro-image:hover img{transform:scale(1.04)}
-.pillars{background:var(--forest);color:white;padding:90px 0}
-.pillars h2{color:var(--white)}
-.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);
- gap:1px;background:#60766a;margin-top:45px}
-.pillar{background:var(--forest);padding:32px 25px;min-height:230px}
-.pillar .number{font:italic 17px Georgia;color:var(--lime)}
-.pillar h3{font:30px Georgia;color:white;margin:28px 0 12px}
-.pillar p{font-size:13px;line-height:1.8;color:#cbd5ca}
-.section{padding:90px 0}
-.section-heading{display:flex;justify-content:space-between;
- align-items:end;gap:20px;margin-bottom:35px}
-.section-heading p{max-width:300px;font-size:13px;line-height:1.8;color:var(--muted)}
-.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.card{background:var(--white);text-decoration:none;display:block;
- transition:transform .35s;overflow:hidden}
-.card:hover{transform:translateY(-6px)}
-.card-image{height:270px;overflow:hidden;background:var(--sand)}
-.card-image img{transition:transform .8s}
-.card:hover img{transform:scale(1.05)}
-.card-content{padding:25px 26px 28px}
-.card small{font-size:10px;letter-spacing:2px;color:#829278}
-.card h3{font:30px Georgia;color:var(--forest);margin:12px 0}
-.card p{font-size:13px;line-height:1.8;color:var(--muted)}
-.arrow{font-size:11px;letter-spacing:2px;color:var(--forest);margin-top:20px}
-.quote{background:var(--sand);padding:80px 8%;text-align:center}
-.quote blockquote{font:clamp(29px,5vw,52px)/1.2 Georgia,serif;
- color:var(--forest);max-width:850px;margin:20px auto}
-.quote p{font-size:10px;letter-spacing:3px;color:var(--muted)}
-footer{background:var(--deep);color:white;padding:55px 7%}
-footer .logo{color:var(--lime)}
-footer p{color:#c4d0c5;font-size:12px;line-height:1.9}
-.detail-hero{background:var(--forest);color:white;padding:85px 8%}
-.detail-hero h1{font-size:clamp(44px,8vw,82px);max-width:850px}
-.detail-hero .eyebrow{color:var(--lime)}
-.detail-hero p{color:#d6e0d5;max-width:620px;line-height:1.9}
-.detail-body{padding:75px 8%;max-width:1000px;margin:auto}
-.detail-body h2{font-size:42px}
-.detail-image{height:350px;margin:35px 0;background:var(--sand)}
-.detail-body p{line-height:2;color:#657267}
-.back{display:inline-block;margin-top:30px;color:var(--forest);
- font-size:11px;letter-spacing:2px;text-decoration:none}
-.reveal{opacity:0;transform:translateY(22px);
- transition:opacity .8s ease,transform .8s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .reveal{opacity:1;transform:none;transition:none}
+nav { display:flex; align-items:center; gap:30px; }
+nav a {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
-@media(max-width:650px){
- header{padding:16px 5%}
- .nav{gap:10px}
- .nav a{font-size:9px}
- .logo{font-size:16px}
- .hero{min-height:580px;padding:65px 7%}
- h1{letter-spacing:-2px}
- .intro{padding-top:65px;padding-bottom:65px}
- .intro-grid{grid-template-columns:1fr;gap:25px}
- .intro-image{height:290px}
- .pillar-grid{grid-template-columns:1fr}
- .pillar{min-height:170px}
- .section{padding:65px 0}
- .section-heading{display:block}
- .card-grid{grid-template-columns:1fr;gap:18px}
- .card-image{height:230px}
- .quote{padding:65px 7%}
- .detail-hero{padding:65px 7%}
- .detail-body{padding:55px 7%}
- .detail-image{height:250px}
+.nav-button {
+  background:var(--cream);
+  color:var(--green);
+  padding:13px 22px;
+}
+
+.hero {
+  min-height:590px;
+  display:flex;
+  align-items:center;
+  padding:120px 7% 80px;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(8,24,14,.88),rgba(8,24,14,.45),rgba(8,24,14,.1)),
+    url("garden-to-table.jpg") center 48%/cover;
+}
+.hero-content { max-width:610px; }
+.eyebrow {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--sage);
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(48px,7vw,82px);
+  line-height:1.03;
+  margin:20px 0;
+  letter-spacing:-2px;
+}
+.hero h1 span { color:var(--sage); }
+.hero p {
+  max-width:390px;
+  line-height:1.8;
+  font-size:14px;
+  color:#f0eee5;
+}
+.main-button {
+  display:inline-block;
+  margin-top:20px;
+  padding:15px 22px;
+  background:var(--sage);
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  transition:.25s;
+}
+.main-button:hover { transform:translateY(-3px); background:#c0ca99; }
+
+.values {
+  background:var(--green);
+  color:white;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:28px 5%;
+}
+.value {
+  text-align:center;
+  padding:8px 24px;
+  border-right:1px solid #ffffff25;
+}
+.value:last-child { border:0; }
+.value-icon { font-size:25px; color:var(--sage); }
+.value h3 {
+  font-size:10px;
+  letter-spacing:3px;
+  margin:12px 0;
+}
+.value p {
+  color:#d5d9ce;
+  font-size:12px;
+  line-height:1.6;
+  max-width:220px;
+  margin:auto;
+}
+
+.section {
+  padding:75px 5%;
+}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:28px;
+}
+.section h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,43px);
+  font-weight:400;
+  margin:10px 0 0;
+}
+.section-intro {
+  max-width:310px;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+.card {
+  background:#f9f8f2;
+  border:1px solid var(--line);
+  transition:transform .3s, box-shadow .3s;
+  overflow:hidden;
+}
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 15px 30px #182b1c18;
+}
+.card img {
+  height:205px;
+  transition:transform .5s;
+}
+.card:hover img { transform:scale(1.04); }
+.card-body { padding:16px 15px 20px; }
+.card-number {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#78865c;
+}
+.card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  font-weight:600;
+  margin:9px 0;
+  min-height:42px;
+}
+.card p {
+  font-size:11px;
+  line-height:1.7;
+  color:#66685e;
+  min-height:58px;
+}
+.discover {
+  display:inline-block;
+  margin-top:12px;
+  color:#71804f;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+.quote {
+  background:
+    linear-gradient(#102619d9,#102619e8),
+    url("garden-to-table.jpg") center/cover;
+  color:white;
+  padding:60px 10%;
+  text-align:center;
+}
+.quote p {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(25px,4vw,40px);
+  max-width:800px;
+  margin:auto;
+  line-height:1.35;
+}
+.quote span { color:var(--sage); }
+
+footer {
+  background:var(--green);
+  color:white;
+  padding:40px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+footer strong {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+}
+footer p {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#c9d0c1;
+}
+
+/* Individual initiative pages */
+.detail-hero {
+  min-height:360px;
+  padding:145px 7% 65px;
+  color:white;
+  display:flex;
+  align-items:end;
+  background:
+    linear-gradient(90deg,#102619ed,#10261970),
+    var(--detail-image) center/cover;
+}
+.detail-hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,7vw,76px);
+  font-weight:400;
+  margin:12px 0;
+}
+.detail-hero p {
+  max-width:450px;
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  line-height:1.6;
+}
+.detail-content {
+  max-width:1100px;
+  margin:auto;
+  padding:55px 5% 75px;
+}
+.detail-photo {
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  border-radius:3px;
+  margin-bottom:35px;
+}
+.detail-copy {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:start;
+}
+.detail-copy h2 {
+  font-family:'Playfair Display',serif;
+  font-size:34px;
+  font-weight:400;
+  margin:10px 0;
+}
+.detail-copy p {
+  font-size:14px;
+  line-height:1.9;
+  color:#62665b;
+}
+.message {
+  margin-top:35px;
+  padding:25px;
+  background:#e9eadc;
+  color:#435332;
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  line-height:1.5;
+}
+.back {
+  display:inline-block;
+  margin-top:35px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#758453;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .7s,transform .7s;
+}
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+@media(prefers-reduced-motion:reduce) {
+  * { scroll-behavior:auto!important; transition:none!important; }
+  .reveal { opacity:1; transform:none; }
+}
+
+@media(max-width:850px) {
+  .cards { grid-template-columns:repeat(2,1fr); }
+  .card img { height:220px; }
+  nav { gap:13px; }
+  nav a { font-size:8px; }
+}
+@media(max-width:560px) {
+  header { height:65px; padding:0 5%; }
+  .logo { font-size:17px; }
+  nav { gap:10px; }
+  nav a { font-size:7px; letter-spacing:.5px; }
+  .nav-button { padding:9px 10px; }
+  .hero { min-height:570px; padding:120px 7% 65px; }
+  .hero h1 { font-size:53px; }
+  .values { padding:22px 3%; }
+  .value { padding:6px 8px; }
+  .value h3 { font-size:8px; letter-spacing:1px; }
+  .value p { font-size:9px; }
+  .value-icon { font-size:20px; }
+  .section { padding:55px 5%; }
+  .section-heading { display:block; }
+  .section-intro { margin-top:15px; }
+  .cards { gap:9px; }
+  .card img { height:145px; }
+  .card-body { padding:12px 10px 15px; }
+  .card h3 { font-size:15px; min-height:35px; }
+  .card p { font-size:10px; min-height:75px; }
+  .detail-hero { min-height:330px; }
+  .detail-photo { height:250px; }
+  .detail-copy { grid-template-columns:1fr; gap:15px; }
+  footer { flex-direction:column; align-items:flex-start; }
 }
 </style>
 </head>
+
 <body>
 <header>
-<a class="logo" href="./">BOTANICA GARDEN</a>
-<nav class="nav">
-<a href="./#philosophy">STORY</a>
-<a href="./#pillars">VALUES</a>
-<a href="./#explore">EXPLORE</a>
-</nav>
+  <a class="logo" href="./">BOTANICA GARDEN</a>
+  <nav>
+    <a href="./#story">Story</a>
+    <a href="./#values">Values</a>
+    <a href="./#initiatives">Initiatives</a>
+    <a href="./#visit">Visit</a>
+    <a class="nav-button" href="./#story">Our Story</a>
+  </nav>
 </header>
+
 <main id="app"></main>
+
 <footer>
-<a class="logo" href="./">BOTANICA GARDEN</a>
-<p>HOI AN · VIETNAM<br>NATURE · TRADITION · PEOPLE</p>
-<p>Growing together, one connection at a time.</p>
+  <div>
+    <strong>BOTANICA GARDEN</strong>
+    <p>HOI AN · VIETNAM<br>NATURE · TRADITION · PEOPLE</p>
+  </div>
+  <p>Growing together,<br>one connection at a time.</p>
 </footer>
+
 <script>
-const pages={
-composting:{
-group:"ENVIRONMENT",title:"Turning Waste into Resources",
-subtitle:"COMPOSTING",
-text:"Organic waste can become a valuable resource. Composting invites us to think about how nutrients can return to the soil and support a more circular relationship with nature.",
-why:"A cycle that gives something back. Instead of seeing organic waste only as something to throw away, we can rethink how resources are used and returned to the earth.",
-image:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200"
-},
-garden:{
-group:"ENVIRONMENT",title:"From Garden to Table",
-subtitle:"GARDEN TO TABLE",
-text:"The relationship between growing food and enjoying a meal can bring us closer to nature and the origins of what we eat.",
-why:"Understanding where ingredients come from helps us appreciate natural resources, seasonal food and the people involved in bringing food to our table.",
-image:"https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200"
-},
-crafts:{
-group:"TRADITION",title:"Keeping Local Heritage Alive",
-subtitle:"LOCAL CRAFTS",
-text:"Traditional crafts carry knowledge, creativity and stories passed between generations. Local artisans play an important role in keeping these skills alive.",
-why:"Supporting local craftsmanship can connect visitors with the people and traditions behind the objects they encounter.",
-image:"https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=1200"
-},
-fish:{
-group:"TRADITION",title:"The Story Behind Fish Sauce",
-subtitle:"TRADITIONAL FISH SAUCE",
-text:"Traditional Vietnamese fish sauce reflects local food culture and the knowledge of the people who make it.",
-why:"Behind a familiar ingredient are producers, skills and relationships. Learning about them helps us see food as more than something on a plate.",
-image:"https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200"
-},
-connections:{
-group:"PEOPLE",title:"Growing Through Local Connections",
-subtitle:"LOCAL CONNECTIONS",
-text:"A place becomes part of its community through relationships with local people, farmers, artisans and producers.",
-why:"Local connections can create opportunities to learn from one another, share knowledge and build a stronger relationship with the surrounding community.",
-image:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1200"
-},
-community:{
-group:"PEOPLE",title:"A Place to Grow Together",
-subtitle:"COMMUNITY",
-text:"A welcoming place is shaped by the people who use it and the relationships that develop there.",
-why:"Community is built through consideration, participation and opportunities for different people to connect.",
-image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200"
-}
+const initiatives = {
+  compost: {
+    number:"01",
+    title:"Compost",
+    category:"Environment",
+    image:"compost.jpg",
+    short:"Turning organic waste into a resource and nourishing the soil.",
+    subtitle:"Turning organic waste into a resource and nourishing the soil.",
+    heading:"Giving nature a second life.",
+    description:"Composting transforms organic materials into a resource that can return to the soil. It represents a simple but meaningful cycle: what comes from nature can support nature again.",
+    message:"When we compost, we give back to the earth and create a more sustainable future."
+  },
+  fish: {
+    number:"02",
+    title:"Fish Sauce",
+    category:"People · Tradition",
+    image:"fishsauce.jpg",
+    short:"Exploring the story behind traditional fish sauce.",
+    subtitle:"Discovering the people and traditions behind Vietnamese fish sauce.",
+    heading:"A tradition carried by people.",
+    description:"Fish sauce is more than an ingredient. Behind it are local producers, knowledge, and skills passed down through generations. Connecting with these makers helps bring the story of local culture closer to visitors.",
+    message:"Every bottle carries a story of people, place, and tradition."
+  },
+  barrier: {
+    number:"03",
+    title:"Barrier Free",
+    category:"People",
+    image:"barrier-free.jpg",
+    short:"Creating an inclusive space that welcomes everyone.",
+    subtitle:"Creating a space where more people can feel welcome.",
+    heading:"A garden open to everyone.",
+    description:"Accessibility is part of creating a welcoming place. Thoughtful facilities and an inclusive environment help people with different needs enjoy their time and experiences.",
+    message:"A welcoming garden is a garden where everyone belongs."
+  },
+  garden: {
+    number:"04",
+    title:"Garden to Table",
+    category:"Environment",
+    image:"garden-to-table.jpg",
+    short:"Growing fresh food and sharing it at the table.",
+    subtitle:"Connecting what grows in the garden with what we share at the table.",
+    heading:"From the garden to the table.",
+    description:"Garden to Table expresses the connection between growing, preparing, and enjoying food. It invites visitors to think about where ingredients come from and the relationship between nature and everyday meals.",
+    message:"The journey of food begins long before it reaches the table."
+  },
+  mosquito: {
+    number:"05",
+    title:"Mosquito Repellent",
+    category:"Environment",
+    image:"mosquito-repellent.jpg",
+    short:"Exploring natural solutions to live in harmony with nature.",
+    subtitle:"Exploring ways to coexist with the natural environment.",
+    heading:"Living in harmony with nature.",
+    description:"This initiative introduces a nature-conscious approach to everyday comfort. It encourages visitors to discover how natural resources and thoughtful choices can be part of a more balanced environment.",
+    message:"Small natural choices can make a meaningful difference."
+  }
 };
-function card(id,n,title,desc,img){
-return `<a class="card reveal" href="?page=${id}">
-<div class="card-image"><img src="${img}" alt="${title}" loading="lazy"></div>
-<div class="card-content"><small>${n}</small><h3>${title}</h3>
-<p>${desc}</p><div class="arrow">DISCOVER STORY ↗</div></div></a>`;
+
+function homePage() {
+  const cards = Object.entries(initiatives).map(([id,item]) => `
+    <a class="card reveal" href="?page=${id}">
+      <img src="${item.image}" alt="${item.title}">
+      <div class="card-body">
+        <span class="card-number">${item.number}</span>
+        <h3>${item.title}</h3>
+        <p>${item.short}</p>
+        <span class="discover">DISCOVER →</span>
+      </div>
+    </a>
+  `).join("");
+
+  return `
+    <section class="hero" id="story">
+      <div class="hero-content">
+        <div class="eyebrow">A GARDEN WITH A PURPOSE · HOI AN, VIETNAM</div>
+        <h1>Where Nature,<br>Tradition &<br>People <span>Grow.</span></h1>
+        <p>Discover the connections between the natural world, local culture and the people who make a community thrive.</p>
+        <a class="main-button" href="#initiatives">DISCOVER OUR STORY ↗</a>
+      </div>
+    </section>
+
+    <section class="values" id="values">
+      <div class="value">
+        <div class="value-icon">♧</div>
+        <h3>ENVIRONMENT</h3>
+        <p>Respecting nature and understanding the cycles of resources.</p>
+      </div>
+      <div class="value">
+        <div class="value-icon">❋</div>
+        <h3>TRADITION</h3>
+        <p>Discovering local heritage, knowledge and craftsmanship.</p>
+      </div>
+      <div class="value">
+        <div class="value-icon">♧</div>
+        <h3>PEOPLE</h3>
+        <p>Building relationships and growing together as a community.</p>
+      </div>
+    </section>
+
+    <section class="section" id="initiatives">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">OUR INITIATIVES</div>
+          <h2>Stories worth discovering.</h2>
+        </div>
+        <p class="section-intro">Each initiative is part of a wider story connecting nature, tradition and people.</p>
+      </div>
+      <div class="cards">${cards}</div>
+    </section>
+
+    <section class="quote">
+      <p><span>“</span> Small connections can create<br>a bigger cycle of change. <span>”</span></p>
+    </section>
+  `;
 }
-const app=document.getElementById("app");
-const key=new URLSearchParams(location.search).get("page");
-if(key&&pages[key]){
-const p=pages[key];
-app.innerHTML=`
-<section class="detail-hero">
-<div class="eyebrow">${p.group} / BOTANICA GARDEN</div>
-<h1>${p.title}</h1>
-<p>${p.text}</p>
-</section>
-<section class="detail-body">
-<div class="eyebrow">A CLOSER LOOK</div>
-<div class="detail-image"><img src="${p.image}" alt="${p.subtitle}"></div>
-<h2>Why does it matter?</h2>
-<p>${p.why}</p>
-<div class="eyebrow">OUR SHARED PURPOSE</div>
-<h2>Nature. Tradition. People.</h2>
-<p>Every action can be part of a bigger story. Explore how nature, local knowledge and human connections can grow together.</p>
-<a class="back" href="./">← BACK TO BOTANICA GARDEN</a>
-</section>`;
-}else{
-app.innerHTML=`
-<section class="hero">
-<div class="hero-inner">
-<div class="eyebrow">A GARDEN WITH A PURPOSE · HOI AN, VIETNAM</div>
-<h1>Where Nature,<br>Tradition &<br><em>People Grow.</em></h1>
-<p>Discover the connections between the natural world, local culture and the people who make a community thrive.</p>
-<a class="btn" href="#explore">DISCOVER OUR STORY ↘</a>
-</div>
-</section>
-<section class="intro wrap reveal" id="philosophy">
-<div class="intro-grid">
-<div><div class="eyebrow">MORE THAN JUST A GARDEN</div>
-<h2>Everything is<br>connected.</h2>
-<p>Nature, tradition and people are not separate. They influence one another, creating opportunities for a more connected and sustainable future.</p>
-</div>
-<div class="intro-image">
-<img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1200" alt="Green plants" loading="lazy">
-</div>
-</div>
-</section>
-<section class="pillars" id="pillars">
-<div class="wrap">
-<div class="eyebrow" style="color:#dce9b9">THREE CONNECTED PERSPECTIVES</div>
-<h2>One garden.<br>Three perspectives.</h2>
-<div class="pillar-grid">
-<div class="pillar"><span class="number">01</span><h3>Environment</h3><p>Respecting nature and understanding the cycles of resources.</p></div>
-<div class="pillar"><span class="number">02</span><h3>Tradition</h3><p>Discovering local heritage, knowledge and craftsmanship.</p></div>
-<div class="pillar"><span class="number">03</span><h3>People</h3><p>Building relationships and growing together as a community.</p></div>
-</div>
-</div>
-</section>
-<section class="section wrap" id="explore">
-<div class="section-heading">
-<div><div class="eyebrow">EXPLORE OUR INITIATIVES</div><h2>Stories worth<br>discovering.</h2></div>
-<p>Each initiative is part of a wider story connecting nature, tradition and people.</p>
-</div>
-<div class="eyebrow">01 / ENVIRONMENT</div>
-<div class="card-grid">
-${card("composting","01","Composting","Turning organic waste into a resource.","https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900")}
-${card("garden","02","Garden to Table","Discovering the journey from growing to eating.","https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=900")}
-</div>
-<div style="height:55px"></div>
-<div class="eyebrow">02 / TRADITION</div>
-<div class="card-grid">
-${card("crafts","03","Local Crafts","The people and stories behind handmade traditions.","https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900")}
-${card("fish","04","Traditional Fish Sauce","Discovering local producers and food heritage.","https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=900")}
-</div>
-<div style="height:55px"></div>
-<div class="eyebrow">03 / PEOPLE</div>
-<div class="card-grid">
-${card("connections","05","Local Connections","Growing relationships with people around us.","https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900")}
-${card("community","06","Community","Creating a place where people grow together.","https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900")}
-</div>
-</section>
-<section class="quote">
-<p>OUR SHARED PURPOSE</p>
-<blockquote>“Small connections can create a bigger cycle of change.”</blockquote>
-</section>`;
+
+function detailPage(id) {
+  const item = initiatives[id];
+  if (!item) return homePage();
+
+  return `
+    <section class="detail-hero" style="--detail-image:url('${item.image}')">
+      <div>
+        <div class="eyebrow">${item.category.toUpperCase()} / BOTANICA GARDEN</div>
+        <h1>${item.title}</h1>
+        <p>${item.subtitle}</p>
+      </div>
+    </section>
+
+    <section class="detail-content">
+      <img class="detail-photo" src="${item.image}" alt="${item.title}">
+      <div class="detail-copy">
+        <div>
+          <div class="eyebrow">WHY DOES IT MATTER?</div>
+          <h2>${item.heading}</h2>
+        </div>
+        <p>${item.description}</p>
+      </div>
+      <div class="message">${item.message}</div>
+      <a class="back" href="./#initiatives">← BACK TO INITIATIVES</a>
+    </section>
+  `;
 }
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-observer.unobserve(entry.target);
-}
-});
-},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+const params = new URLSearchParams(window.location.search);
+const page = params.get("page");
+document.getElementById("app").innerHTML =
+  page ? detailPage(page) : homePage();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
